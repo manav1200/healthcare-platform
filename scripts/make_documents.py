@@ -4,11 +4,12 @@ import json
 import random
 import re
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from faker import Faker
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 FHIR_DIR = Path("data/synthea/fhir")
@@ -97,14 +98,18 @@ def header(story: list, title: str, pt: dict) -> None:
     story.append(Spacer(1, 12))
 
 
+cell_style = ParagraphStyle("cell", parent=styles["Normal"], fontSize=9, leading=11)
+
+
 def simple_table(rows: list[list[str]], widths: list[int]) -> Table:
-    t = Table(rows, colWidths=widths, repeatRows=1)
+    data = [[Paragraph(escape(str(c)), cell_style) for c in row] for row in rows]
+    t = Table(data, colWidths=widths, repeatRows=1)
     t.setStyle(
         TableStyle(
             [
                 ("BACKGROUND", (0, 0), (-1, 0), colors.lightgrey),
                 ("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
-                ("FONTSIZE", (0, 0), (-1, -1), 9),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ]
         )
     )

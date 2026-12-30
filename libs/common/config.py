@@ -13,6 +13,8 @@ class Settings(BaseSettings):
 
     # Azure Blob Storage
     blob_connection_string: str | None = None
+    opensearch_url: str = "http://localhost:9200"
+    index_name: str = "clinical-chunks"
 
 
 settings = Settings()

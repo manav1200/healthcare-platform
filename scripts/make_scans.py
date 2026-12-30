@@ -3,8 +3,8 @@
 import random
 from pathlib import Path
 
-import fitz  # PyMuPDF
 import numpy as np
+import pymupdf as fitz  # PyMuPDF
 from PIL import Image, ImageFilter
 
 SRC = Path("data/synthetic/pdf")
@@ -31,9 +31,9 @@ def main() -> None:
         pages = []
         with fitz.open(pdf) as doc:
             for page in doc:
-                pix = page.get_pixmap(dpi=150)
+                pix = page.get_pixmap(dpi=200)
                 pages.append(degrade(Image.frombytes("RGB", (pix.width, pix.height), pix.samples)))
-        pages[0].save(out, save_all=True, append_images=pages[1:], resolution=150)
+        pages[0].save(out, save_all=True, append_images=pages[1:], resolution=200)
         n += 1
     print(f"Created {n} scanned PDFs in {DST}")
 
